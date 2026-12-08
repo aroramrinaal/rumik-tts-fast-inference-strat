@@ -30,7 +30,10 @@ export function ModalShell({ title, description, closeLabel, onDismiss, children
   }, []);
 
   return (
-    <div className="demo-modal-backdrop" onKeyDown={(event) => {
+    <div className="demo-modal-backdrop" onClick={(event) => {
+      // Tapping the dimmed area outside the card dismisses it, as on a native sheet.
+      if (event.target === event.currentTarget) onDismiss();
+    }} onKeyDown={(event) => {
       if (event.key === "Escape") {
         event.preventDefault();
         onDismiss();
