@@ -1,7 +1,7 @@
-import { guardSubmission, proxyModal } from "@/lib/modal-api";
+import { apiError } from "@/lib/modal-api";
+import { GPU_UNAVAILABLE_MESSAGE } from "@/lib/config";
 
-export async function POST(request: Request) {
-  const rejection = await guardSubmission(request);
-  if (rejection) return rejection;
-  return proxyModal("/api/warmup", { method: "POST", signal: request.signal });
+// The Modal GPU backend is shut down, so this route no longer proxies to it.
+export async function POST() {
+  return apiError(GPU_UNAVAILABLE_MESSAGE, 503);
 }

@@ -1,5 +1,7 @@
-import { proxyModal } from "@/lib/modal-api";
+import { apiError } from "@/lib/modal-api";
+import { GPU_UNAVAILABLE_MESSAGE } from "@/lib/config";
 
-export async function GET(request: Request) {
-  return proxyModal("/api/health", { signal: request.signal });
+// The Modal GPU backend is shut down, so this route no longer proxies to it.
+export async function GET() {
+  return apiError(GPU_UNAVAILABLE_MESSAGE, 503);
 }

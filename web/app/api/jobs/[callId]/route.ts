@@ -1,10 +1,7 @@
-import { apiError, proxyModal } from "@/lib/modal-api";
-import { CALL_ID_PATTERN } from "@/lib/speech";
+import { apiError } from "@/lib/modal-api";
+import { GPU_UNAVAILABLE_MESSAGE } from "@/lib/config";
 
-export async function GET(request: Request, { params }: { params: Promise<{ callId: string }> }) {
-  const { callId } = await params;
-  if (!CALL_ID_PATTERN.test(callId)) {
-    return apiError("Invalid job ID.", 422);
-  }
-  return proxyModal(`/api/jobs/${encodeURIComponent(callId)}`, { signal: request.signal });
+// The Modal GPU backend is shut down, so this route no longer proxies to it.
+export async function GET() {
+  return apiError(GPU_UNAVAILABLE_MESSAGE, 503);
 }
